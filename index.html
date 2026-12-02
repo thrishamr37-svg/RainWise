@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainwater Harvesting Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div id="imagePopup" class="image-popup" onclick="closeImage(event)">
+    <span class="close-popup" onclick="closeImage(event)">&times;</span>
+    <img id="popupImage" alt="Expanded image">
+</div>
+<body>
+
+    <header>
+        <h1>RainWise</h1>
+        <nav>
+            <a href="#home" data-en="Home" data-kn="ಮುಖಪುಟ">Home</a>
+
+<a href="#about" data-en="About" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About</a>
+
+<a href="#calculator" data-en="Calculator" data-kn="ಕ್ಯಾಲ್ಕುಲೇಟರ್">Calculator</a>
+
+<a href="#methods" data-en="Methods" data-kn="ವಿಧಾನಗಳು">Methods</a>
+
+<a href="#project" data-en="Project" data-kn="ಯೋಜನೆ">Project</a>
+
+<a href="#rainfall-info" data-en="Rainfall Info" data-kn="ಮಳೆಯ ಮಾಹಿತಿ">Rainfall Info</a>
+
+<a href="#smart-guide" data-en="Smart Guide" data-kn="ಸ್ಮಾರ್ಟ್ ಮಾರ್ಗದರ್ಶಿ">Smart Guide</a>
+        </nav>
+        <div class="language-selector">
+    <label for="language">Language:</label>
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+    </select>
+</div>
+    </header>
+
+    <section id="home">
+    <h2 data-en="Save Rainwater, Secure Your Future" data-kn="ಮಳೆನೀರನ್ನು ಉಳಿಸಿ, ನಿಮ್ಮ ಭವಿಷ್ಯವನ್ನು ಸುರಕ್ಷಿತಗೊಳಿಸಿ">Save Rainwater, Secure Your Future</h2>
+
+    <p data-en="Discover the potential of rainwater harvesting for your building." data-kn="ನಿಮ್ಮ ಕಟ್ಟಡದಲ್ಲಿ ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಸಾಧ್ಯತೆಯನ್ನು ತಿಳಿಯಿರಿ.">Discover the potential of rainwater harvesting for your building.</p>
+
+    <a href="#calculator" data-en="Check Feasibility" data-kn="ಸಾಧ್ಯತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ">Check Feasibility</a>
+</section>
+
+    <section id="about">
+    <h2 data-en="What is Rainwater Harvesting?" data-kn="ಮಳೆನೀರು ಕೊಯ್ಲು ಎಂದರೇನು?">What is Rainwater Harvesting?</h2>
+
+    <p data-en="Rainwater harvesting is the process of collecting and storing rainwater for future use instead of allowing it to flow away."
+       data-kn="ಮಳೆನೀರು ಕೊಯ್ಲು ಎಂದರೆ ಮಳೆನೀರನ್ನು ಹರಿದುಹೋಗಲು ಬಿಡದೆ, ಭವಿಷ್ಯದ ಬಳಕೆಗಾಗಿ ಸಂಗ್ರಹಿಸಿ ಇಡುವ ಪ್ರಕ್ರಿಯೆಯಾಗಿದೆ.">
+        Rainwater harvesting is the process of collecting and storing
+        rainwater for future use instead of allowing it to flow away.
+    </p>
+</section>
+
+    <section id="calculator">
+    <h2 data-en="Rainwater Harvesting Feasibility Calculator" data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಸಾಧ್ಯತೆ ಲೆಕ್ಕಾಚಾರ">Rainwater Harvesting Feasibility Calculator</h2>
+
+<p data-en="Enter your building details to estimate rainwater collection potential." data-kn="ಮಳೆನೀರು ಸಂಗ್ರಹಣೆಯ ಸಾಧ್ಯತೆಯನ್ನು ಅಂದಾಜು ಮಾಡಲು ನಿಮ್ಮ ಕಟ್ಟಡದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.">Enter your building details to estimate rainwater collection potential.</p>
+
+    <div class="calculator-box">
+
+        <div class="location-fields">
+
+    <label data-en="Select State" data-kn="ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ">
+        Select State
+    </label>
+    <select id="state" onchange="loadDistricts()">
+        <option value="" data-en="Select State" data-kn="ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select State</option>
+    </select>
+
+    <label data-en="Select District" data-kn="ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ">
+        Select District
+    </label>
+    <select id="district" onchange="loadTaluks()" disabled>
+        <option value="" data-en="Select District" data-kn="ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select District</option>
+    </select>
+
+    <label data-en="Select Taluk" data-kn="ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ">
+        Select Taluk
+    </label>
+    <select id="taluk" onchange="loadVillages()" disabled>
+        <option value="" data-en="Select Taluk" data-kn="ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Taluk</option>
+    </select>
+
+    <label data-en="Select Village / Town" data-kn="ಗ್ರಾಮ / ಪಟ್ಟಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ">
+        Select Village / Town
+    </label>
+    <select id="village" onchange="updateLocation()" disabled>
+        <option value="" data-en="Select Village / Town" data-kn="ಗ್ರಾಮ / ಪಟ್ಟಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Village / Town</option>
+    </select>
+
+    <input type="hidden" id="location">
+
+</div>
+
+<label data-en="Roof Area (in square metres):" data-kn="ಛಾವಣಿಯ ವಿಸ್ತೀರ್ಣ (ಚದರ ಮೀಟರ್‌ಗಳಲ್ಲಿ):">Roof Area (in square metres):</label>
+<input type="number" id="area" placeholder="Example: 100">
+
+<label data-en="Annual Rainfall (in mm):" data-kn="ವಾರ್ಷಿಕ ಮಳೆ (ಮಿಲಿಮೀಟರ್‌ಗಳಲ್ಲಿ):">Annual Rainfall (in mm):</label>
+<input type="number" id="rainfall" placeholder="Example: 800">
+<p data-en="Note: Rainfall is an estimated average based on historical weather data (Open-Meteo), not an actual rain-gauge measurement."
+   data-kn="ಸೂಚನೆ: ಮಳೆಯ ಪ್ರಮಾಣವು ಹಿಂದಿನ ಹವಾಮಾನ ಮಾಹಿತಿಯ ಆಧಾರದ ಅಂದಾಜು ಸರಾಸರಿಯಾಗಿದೆ. ಇದು ಮಳೆಮಾಪಕದ ನೈಜ ಅಳತೆಯಲ್ಲ.">
+</p>
+
+<label data-en="Roof Type:" data-kn="ಛಾವಣಿಯ ವಿಧ:">Roof Type:</label>
+<select id="roof">
+    <option value="0.9" data-en="Concrete Roof" data-kn="ಕಾಂಕ್ರೀಟ್ ಛಾವಣಿ">Concrete Roof</option>
+    <option value="0.8" data-en="Metal Roof" data-kn="ಲೋಹದ ಛಾವಣಿ">Metal Roof</option>
+    <option value="0.7" data-en="Tiled Roof" data-kn="ಹಂಚಿನ ಛಾವಣಿ">Tiled Roof</option>
+</select>
+
+<label data-en="Number of Family Members:" data-kn="ಕುಟುಂಬದ ಸದಸ್ಯರ ಸಂಖ್ಯೆ:">Number of Family Members:</label>
+<input type="number" id="members" placeholder="Example: 4">
+
+<label data-en="Daily Water Consumption Per Person (litres):" data-kn="ಪ್ರತಿ ವ್ಯಕ್ತಿಯ ದೈನಂದಿನ ನೀರಿನ ಬಳಕೆ (ಲೀಟರ್‌ಗಳಲ್ಲಿ):">Daily Water Consumption Per Person (litres):</label>
+<input type="number" id="dailyUse" value="135">
+
+<label data-en="Available Storage Capacity (litres):" data-kn="ಲಭ್ಯವಿರುವ ನೀರಿನ ಸಂಗ್ರಹಣಾ ಸಾಮರ್ಥ್ಯ (ಲೀಟರ್‌ಗಳಲ್ಲಿ):">Available Storage Capacity (litres):</label>
+<input type="number" id="storage" placeholder="Example: 5000">
+
+        <button onclick="calculateWater()" data-en="Calculate" data-kn="ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ">Calculate</button>
+
+        <div id="result"></div>
+        
+        <button onclick="downloadReport()" data-en="Download Feasibility Report" data-kn="ಸಾಧ್ಯತಾ ವರದಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ">Download Feasibility Report</button>
+
+    </div>
+</section>
+<section id="chart-section">
+
+    <h2 data-en="Rainwater Collection Analysis" data-kn="ಮಳೆನೀರು ಸಂಗ್ರಹಣೆಯ ವಿಶ್ಲೇಷಣೆ">Rainwater Collection Analysis</h2>
+
+<p data-en="Visual representation of your estimated annual rainwater collection." data-kn="ನಿಮ್ಮ ಅಂದಾಜು ವಾರ್ಷಿಕ ಮಳೆನೀರು ಸಂಗ್ರಹಣೆಯ ದೃಶ್ಯರೂಪ.">Visual representation of your estimated annual rainwater collection.</p>
+
+    <div style="max-width: 600px; margin: 30px auto;">
+        <canvas id="waterChart"></canvas>
+    </div>
+
+</section>
+    <section id="awareness">
+
+    <h2 data-en="Rainwater Harvesting Awareness" data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಅರಿವು">Rainwater Harvesting Awareness</h2>
+
+<p data-en="Learn how rainwater harvesting contributes to a sustainable future." data-kn="ಮಳೆನೀರು ಕೊಯ್ಲು ಸುಸ್ಥಿರ ಭವಿಷ್ಯಕ್ಕೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ತಿಳಿಯಿರಿ.">Learn how rainwater harvesting contributes to a sustainable future.</p>>
+    <div class="awareness-container">
+    <div class="awareness-card">
+        <img src="images/water-conservation.png"
+     alt="Water Conservation"
+     class="popup-image"
+     onclick="openImage(this)">
+    <h3 data-en="💧 Water Conservation" data-kn="💧 ನೀರಿನ ಸಂರಕ್ಷಣೆ">💧 Water Conservation</h3>
+    <p data-en="Rainwater harvesting helps conserve freshwater and reduces dependence on external water sources."
+       data-kn="ಮಳೆನೀರು ಕೊಯ್ಲು ಸಿಹಿನೀರನ್ನು ಸಂರಕ್ಷಿಸಲು ಮತ್ತು ಹೊರಗಿನ ನೀರಿನ ಮೂಲಗಳ ಮೇಲಿನ ಅವಲಂಬನೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.">
+       Rainwater harvesting helps conserve freshwater and reduces dependence on external water sources.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <img src="images/environmental-benefits.png"
+     alt="Environmental Benefits"
+     class="popup-image"
+     onclick="openImage(this)">
+    <h3 data-en="🌱 Environmental Benefits" data-kn="🌱 ಪರಿಸರ ಪ್ರಯೋಜನಗಳು">🌱 Environmental Benefits</h3>
+    <p data-en="It can reduce surface runoff, help replenish groundwater and support sustainable water management."
+       data-kn="ಇದು ಮೇಲ್ಮೈ ನೀರಿನ ಹರಿವನ್ನು ಕಡಿಮೆ ಮಾಡಿ, ಅಂತರ್ಜಲವನ್ನು ಹೆಚ್ಚಿಸಲು ಮತ್ತು ಸುಸ್ಥಿರ ನೀರಿನ ನಿರ್ವಹಣೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.">
+       It can reduce surface runoff, help replenish groundwater and support sustainable water management.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <img src="images/harvesting-methods.png"
+     alt="Harvesting Methods"
+     class="popup-image"
+     onclick="openImage(this)">
+    <h3 data-en="🏠 Harvesting Methods" data-kn="🏠 ಮಳೆನೀರು ಕೊಯ್ಲಿನ ವಿಧಾನಗಳು">🏠 Harvesting Methods</h3>
+    <p data-en="Rooftop collection, storage tanks and groundwater recharge are common rainwater harvesting methods."
+       data-kn="ಮೇಲ್ಛಾವಣಿಯಿಂದ ನೀರು ಸಂಗ್ರಹಣೆ, ಸಂಗ್ರಹಣಾ ಟ್ಯಾಂಕ್‌ಗಳು ಮತ್ತು ಅಂತರ್ಜಲ ಮರುಪೂರಣವು ಸಾಮಾನ್ಯ ಮಳೆನೀರು ಕೊಯ್ಲಿನ ವಿಧಾನಗಳಾಗಿವೆ.">
+       Rooftop collection, storage tanks and groundwater recharge are common rainwater harvesting methods.
+    </p>
+</div>
+
+        </div>
+
+</section>
+
+<section id="methods">
+
+    <h2 data-en="Methods of Rainwater Harvesting" data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ವಿಧಾನಗಳು">Methods of Rainwater Harvesting</h2>
+
+<p data-en="Explore different techniques used to collect and conserve rainwater." data-kn="ಮಳೆನೀರನ್ನು ಸಂಗ್ರಹಿಸಲು ಮತ್ತು ಸಂರಕ್ಷಿಸಲು ಬಳಸುವ ವಿವಿಧ ವಿಧಾನಗಳನ್ನು ತಿಳಿಯಿರಿ.">Explore different techniques used to collect and conserve rainwater.</p>
+
+    <div class="awareness-container">
+
+        <div class="awareness-card">
+    <h3 data-en="🏠 Rooftop Harvesting" data-kn="🏠 ಮೇಲ್ಛಾವಣಿ ಮಳೆನೀರು ಕೊಯ್ಲು">🏠 Rooftop Harvesting</h3>
+    <p data-en="Rainwater falling on rooftops is collected through pipes and stored in tanks for future use."
+       data-kn="ಮೇಲ್ಛಾವಣಿಯ ಮೇಲೆ ಬೀಳುವ ಮಳೆನೀರನ್ನು ಪೈಪ್‌ಗಳ ಮೂಲಕ ಸಂಗ್ರಹಿಸಿ, ಮುಂದಿನ ಬಳಕೆಗಾಗಿ ಟ್ಯಾಂಕ್‌ಗಳಲ್ಲಿ ಇಡಲಾಗುತ್ತದೆ.">
+       Rainwater falling on rooftops is collected through pipes and stored in tanks for future use.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="🌧️ Recharge Pits" data-kn="🌧️ ಅಂತರ್ಜಲ ಮರುಪೂರಣ ಗುಂಡಿಗಳು">🌧️ Recharge Pits</h3>
+    <p data-en="Rainwater is directed into specially designed pits to help replenish underground water sources."
+       data-kn="ಅಂತರ್ಜಲದ ಮೂಲಗಳನ್ನು ಮರುಪೂರಣಗೊಳಿಸಲು ಮಳೆನೀರನ್ನು ವಿಶೇಷವಾಗಿ ನಿರ್ಮಿಸಿದ ಗುಂಡಿಗಳಿಗೆ ಹರಿಸಲಾಗುತ್ತದೆ.">
+       Rainwater is directed into specially designed pits to help replenish underground water sources.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="🛢️ Storage Tanks" data-kn="🛢️ ನೀರಿನ ಸಂಗ್ರಹಣಾ ಟ್ಯಾಂಕ್‌ಗಳು">🛢️ Storage Tanks</h3>
+    <p data-en="Collected rainwater is stored in tanks for suitable non-drinking purposes after appropriate treatment."
+       data-kn="ಸಂಗ್ರಹಿಸಿದ ಮಳೆನೀರನ್ನು ಸೂಕ್ತ ಸಂಸ್ಕರಣೆಯ ನಂತರ ಕುಡಿಯುವುದನ್ನು ಹೊರತುಪಡಿಸಿದ ಇತರ ಬಳಕೆಗಳಿಗಾಗಿ ಟ್ಯಾಂಕ್‌ಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.">
+       Collected rainwater is stored in tanks for suitable non-drinking purposes after appropriate treatment.
+    </p>
+</div>
+
+    </div>
+    <section id="smart-guide">
+    <h2 data-en="RainWise Smart Guide"
+        data-kn="RainWise ಸ್ಮಾರ್ಟ್ ಮಾರ್ಗದರ್ಶಿ">
+        RainWise Smart Guide
+    </h2>
+
+    <p data-en="Follow our step-by-step guide to plan and build your rainwater harvesting system."
+       data-kn="ನಿಮ್ಮ ಮಳೆನೀರು ಕೊಯ್ಲು ವ್ಯವಸ್ಥೆಯನ್ನು ಯೋಜಿಸಲು ಮತ್ತು ನಿರ್ಮಿಸಲು ನಮ್ಮ ಹಂತ ಹಂತದ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಅನುಸರಿಸಿ.">
+       Follow our step-by-step guide to plan and build your rainwater harvesting system.
+    </p>
+    <div class="guide-container">
+
+    <div class="guide-card">
+        <h3 data-en="Step 1: Site Assessment"
+            data-kn="ಹಂತ 1: ಸ್ಥಳ ಪರಿಶೀಲನೆ">
+            Step 1: Site Assessment
+        </h3>
+
+        <p data-en="First, understand your property and identify the available space for rainwater harvesting."
+           data-kn="ಮೊದಲು ನಿಮ್ಮ ಆಸ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮಳೆನೀರು ಕೊಯ್ಲಿಗೆ ಲಭ್ಯವಿರುವ ಸ್ಥಳವನ್ನು ಗುರುತಿಸಿ.">
+           First, understand your property and identify the available space for rainwater harvesting.
+        </p>
+
+        <button onclick="startGuide()"
+                data-en="Start Assessment"
+                data-kn="ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಿ">
+            Start Assessment
+        </button>
+    </div>
+    <div id="guideAssessment" style="display: none;">
+
+    <h3 data-en="Tell us about your property"
+    data-kn="ನಿಮ್ಮ ಆಸ್ತಿಯ ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಿ">
+    Tell us about your property
+</h3>
+
+    <label data-en="Roof Area (in square metres)"
+       data-kn="ಮೇಲ್ಛಾವಣಿಯ ವಿಸ್ತೀರ್ಣ (ಚದರ ಮೀಟರ್‌ಗಳಲ್ಲಿ)">
+    Roof Area (in square metres)
+</label>
+    <input type="number" id="guideRoofArea" placeholder="Example: 100">
+
+    <label data-en="Roof Type"
+       data-kn="ಮೇಲ್ಛಾವಣಿಯ ವಿಧ">
+    Roof Type
+</label>
+    <select id="guideRoofType">
+        <option value="" data-en="Select Roof Type" data-kn="ಮೇಲ್ಛಾವಣಿಯ ವಿಧವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Roof Type</option>
+<option value="concrete" data-en="Concrete" data-kn="ಕಾಂಕ್ರೀಟ್">Concrete</option>
+<option value="metal" data-en="Metal" data-kn="ಲೋಹದ ಮೇಲ್ಛಾವಣಿ">Metal</option>
+<option value="tiled" data-en="Tiled" data-kn="ಹಂಚಿನ ಮೇಲ್ಛಾವಣಿ">Tiled</option>
+    </select>
+
+    <label data-en="Available Space"
+       data-kn="ಲಭ್ಯವಿರುವ ಸ್ಥಳ">
+    Available Space
+</label>
+    <select id="guideSpace">
+        <option value="" data-en="Select Available Space" data-kn="ಲಭ್ಯವಿರುವ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Available Space</option>
+<option value="small" data-en="Limited Space" data-kn="ಕಡಿಮೆ ಸ್ಥಳ">Limited Space</option>
+<option value="medium" data-en="Moderate Space" data-kn="ಮಧ್ಯಮ ಸ್ಥಳ">Moderate Space</option>
+<option value="large" data-en="Large Space" data-kn="ಹೆಚ್ಚಿನ ಸ್ಥಳ">Large Space</option>
+    </select>
+
+    <label data-en="What do you want to do with rainwater?"
+       data-kn="ಮಳೆನೀರನ್ನು ನೀವು ಯಾವುದಕ್ಕಾಗಿ ಬಳಸಲು ಬಯಸುತ್ತೀರಿ?">
+    What do you want to do with rainwater?
+</label>
+    <select id="guidePurpose">
+        <option value="" data-en="Select Your Purpose" data-kn="ನಿಮ್ಮ ಉದ್ದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Your Purpose</option>
+<option value="storage" data-en="Store water for use" data-kn="ಬಳಕೆಗಾಗಿ ನೀರನ್ನು ಸಂಗ್ರಹಿಸುವುದು">Store water for use</option>
+<option value="recharge" data-en="Recharge groundwater" data-kn="ಅಂತರ್ಜಲ ಮರುಪೂರಣ">Recharge groundwater</option>
+<option value="both" data-en="Both" data-kn="ಎರಡೂ">Both</option>
+    </select>
+    <br><br>
+
+<button onclick="continueGuide()"
+        data-en="Continue"
+        data-kn="ಮುಂದುವರಿಸಿ">
+    Continue
+</button>
+
+</div>
+
+<div id="guideResult"></div>
+<div id="materialsList"></div>
+<div id="constructionSteps" style="display: none;">
+
+    <h3 data-en="Rainwater Harvesting Construction Guide"
+    data-kn="ಮಳೆನೀರು ಕೊಯ್ಲು ನಿರ್ಮಾಣ ಮಾರ್ಗದರ್ಶಿ">
+    Rainwater Harvesting Construction Guide
+</h3>
+
+    <div class="construction-card">
+    <h4 data-en="Step 1: Site Inspection"
+        data-kn="ಹಂತ 1: ಸ್ಥಳ ಪರಿಶೀಲನೆ">
+        Step 1: Site Inspection
+    </h4>
+
+    <p data-en="Inspect your roof, drainage paths and available space before selecting a system."
+       data-kn="ವ್ಯವಸ್ಥೆಯನ್ನು ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ನಿಮ್ಮ ಮೇಲ್ಛಾವಣಿ, ನೀರಿನ ಹರಿವಿನ ಮಾರ್ಗಗಳು ಮತ್ತು ಲಭ್ಯವಿರುವ ಸ್ಥಳವನ್ನು ಪರಿಶೀಲಿಸಿ.">
+       Inspect your roof, drainage paths and available space before selecting a system.
+    </p>
+</div>
+<div class="construction-card">
+    <h4 data-en="Step 2: System Design"
+        data-kn="ಹಂತ 2: ವ್ಯವಸ್ಥೆಯ ವಿನ್ಯಾಸ">
+        Step 2: System Design
+    </h4>
+
+    <p data-en="Choose a suitable rainwater harvesting system based on your site conditions."
+       data-kn="ನಿಮ್ಮ ಸ್ಥಳದ ಪರಿಸ್ಥಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಸೂಕ್ತವಾದ ಮಳೆನೀರು ಕೊಯ್ಲು ವ್ಯವಸ್ಥೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.">
+       Choose a suitable rainwater harvesting system based on your site conditions.
+    </p>
+</div>
+<div class="construction-card">
+    <h4 data-en="Step 3: Materials Required"
+        data-kn="ಹಂತ 3: ಅಗತ್ಯವಿರುವ ಸಾಮಗ್ರಿಗಳು">
+        Step 3: Materials Required
+    </h4>
+
+    <p data-en="Identify the required gutters, pipes, filters, first-flush diverter and storage tank according to your design."
+       data-kn="ನಿಮ್ಮ ವಿನ್ಯಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ ನೀರಿನ ಕಾಲುವೆಗಳು, ಪೈಪ್‌ಗಳು, ಫಿಲ್ಟರ್‌ಗಳು, ಮೊದಲ ಮಳೆ ನೀರಿನ ತ್ಯಾಜ್ಯ ಬೇರ್ಪಡಿಸುವ ಸಾಧನ ಮತ್ತು ಸಂಗ್ರಹಣಾ ತೊಟ್ಟಿಯನ್ನು ಗುರುತಿಸಿ.">
+       Identify the required gutters, pipes, filters, first-flush diverter and storage tank according to your design.
+    </p>
+</div>
+<div class="construction-card">
+    <h4 data-en="Step 4: Installation Process"
+        data-kn="ಹಂತ 4: ಅಳವಡಿಸುವ ಪ್ರಕ್ರಿಯೆ">
+        Step 4: Installation Process
+    </h4>
+
+    <p data-en="Install gutters, connect pipes, fit the filter and connect the storage or groundwater recharge structure."
+       data-kn="ನೀರಿನ ಕಾಲುವೆಗಳನ್ನು ಅಳವಡಿಸಿ, ಪೈಪ್‌ಗಳನ್ನು ಜೋಡಿಸಿ, ಫಿಲ್ಟರ್ ಅಳವಡಿಸಿ ಮತ್ತು ನೀರಿನ ಸಂಗ್ರಹಣಾ ಅಥವಾ ಅಂತರ್ಜಲ ಮರುಪೂರಣ ವ್ಯವಸ್ಥೆಗೆ ಸಂಪರ್ಕಿಸಿ.">
+       Install gutters, connect pipes, fit the filter and connect the storage or groundwater recharge structure.
+    </p>
+</div>
+<div class="construction-card">
+    <h4 data-en="Step 5: System Testing"
+        data-kn="ಹಂತ 5: ವ್ಯವಸ್ಥೆಯ ಪರೀಕ್ಷೆ">
+        Step 5: System Testing
+    </h4>
+
+    <p data-en="Check water flow, pipe connections, leaks, filter performance and overflow arrangements."
+       data-kn="ನೀರಿನ ಹರಿವು, ಪೈಪ್ ಸಂಪರ್ಕಗಳು, ಸೋರಿಕೆ, ಫಿಲ್ಟರ್ ಕಾರ್ಯಕ್ಷಮತೆ ಮತ್ತು ಹೆಚ್ಚುವರಿ ನೀರಿನ ಹೊರಹರಿವನ್ನು ಪರಿಶೀಲಿಸಿ.">
+       Check water flow, pipe connections, leaks, filter performance and overflow arrangements.
+    </p>
+</div>
+<div class="construction-card">
+    <h4 data-en="Step 6: Maintenance"
+        data-kn="ಹಂತ 6: ನಿರ್ವಹಣೆ">
+        Step 6: Maintenance
+    </h4>
+
+    <p data-en="Clean the roof, gutters and filters regularly. Inspect pipes and storage tanks before and during the rainy season."
+       data-kn="ಮೇಲ್ಛಾವಣಿ, ನೀರಿನ ಕಾಲುವೆಗಳು ಮತ್ತು ಫಿಲ್ಟರ್‌ಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ. ಮಳೆಗಾಲದ ಮೊದಲು ಮತ್ತು ಮಳೆಗಾಲದಲ್ಲಿ ಪೈಪ್‌ಗಳು ಹಾಗೂ ಸಂಗ್ರಹಣಾ ತೊಟ್ಟಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.">
+       Clean the roof, gutters and filters regularly. Inspect pipes and storage tanks before and during the rainy season.
+    </p>
+</div>
+
+</div>
+
+</div>
+<!-- Ask RainWise Chatbot -->
+
+<div class="ask-rainwise" id="askRainWise">
+
+    <h2 data-en="Ask RainWise"
+        data-kn="ರೇನ್‌ವೈಸ್ ಅನ್ನು ಕೇಳಿ">
+        Ask RainWise
+    </h2>
+
+    <p data-en="Have questions about rainwater harvesting? Ask our AI assistant!"
+       data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ನಮ್ಮ AI ಸಹಾಯಕನನ್ನು ಕೇಳಿ!">
+       Have questions about rainwater harvesting? Ask our AI assistant!
+    </p>
+
+    <div id="chatMessages">
+        <div class="bot-message"
+             data-en="Hello! I'm RainWise. How can I help you with rainwater harvesting?"
+             data-kn="ನಮಸ್ಕಾರ! ನಾನು ರೇನ್‌ವೈಸ್. ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಬಗ್ಗೆ ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?">
+            Hello! I'm RainWise. How can I help you with rainwater harvesting?
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+
+    <select id="voiceLanguage">
+        <option value="en-IN">English</option>
+        <option value="kn-IN">ಕನ್ನಡ</option>
+    </select>
+
+    <input
+        type="text"
+        id="chatQuestion"
+        placeholder="Type your question..."
+        data-en-placeholder="Type your question..."
+        data-kn-placeholder="ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ..."
+    >
+
+    <button onclick="startVoiceInput()" title="Voice Input">
+        🎤
+    </button>
+
+    <button onclick="sendQuestion()"
+            data-en="Send"
+            data-kn="ಕಳುಹಿಸಿ">
+        Send
+    </button>
+
+</div>
+
+</div>
+</section>
+
+</section>
+<section id="project">
+
+    <h2 data-en="About Our Project" data-kn="ನಮ್ಮ ಯೋಜನೆಯ ಬಗ್ಗೆ">About Our Project</h2>
+
+<p data-en="RainWise is a Rainwater Harvesting Feasibility and Awareness Tool designed to help individuals understand the potential of collecting rainwater in their buildings."
+   data-kn="RainWise ಒಂದು ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಸಾಧ್ಯತೆ ಮತ್ತು ಅರಿವು ಮೂಡಿಸುವ ಸಾಧನವಾಗಿದ್ದು, ಜನರು ತಮ್ಮ ಕಟ್ಟಡಗಳಲ್ಲಿ ಮಳೆನೀರನ್ನು ಸಂಗ್ರಹಿಸುವ ಸಾಧ್ಯತೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.">
+   RainWise is a Rainwater Harvesting Feasibility and Awareness Tool designed to help individuals understand the potential of collecting rainwater in their buildings.
+</p>
+
+<h3 data-en="Project Objectives" data-kn="ಯೋಜನೆಯ ಉದ್ದೇಶಗಳು">Project Objectives</h3>
+
+    <div class="awareness-container">
+
+        <div class="awareness-card">
+    <h3 data-en="Feasibility Assessment" data-kn="ಸಾಧ್ಯತೆಯ ಮೌಲ್ಯಮಾಪನ">Feasibility Assessment</h3>
+    <p data-en="Estimate the rainwater collection potential of buildings using roof area and rainfall data."
+       data-kn="ಛಾವಣಿಯ ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಮಳೆಯ ಮಾಹಿತಿಯನ್ನು ಬಳಸಿ ಕಟ್ಟಡಗಳ ಮಳೆನೀರು ಸಂಗ್ರಹಣೆಯ ಸಾಮರ್ಥ್ಯವನ್ನು ಅಂದಾಜು ಮಾಡುವುದು.">
+       Estimate the rainwater collection potential of buildings using roof area and rainfall data.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="Water Conservation" data-kn="ನೀರಿನ ಸಂರಕ್ಷಣೆ">Water Conservation</h3>
+    <p data-en="Encourage responsible water usage and reduce dependence on conventional water sources."
+       data-kn="ಜವಾಬ್ದಾರಿಯುತ ನೀರಿನ ಬಳಕೆಯನ್ನು ಉತ್ತೇಜಿಸಿ, ಸಾಂಪ್ರದಾಯಿಕ ನೀರಿನ ಮೂಲಗಳ ಮೇಲಿನ ಅವಲಂಬನೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುವುದು.">
+       Encourage responsible water usage and reduce dependence on conventional water sources.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="Public Awareness" data-kn="ಸಾರ್ವಜನಿಕರಲ್ಲಿ ಅರಿವು">Public Awareness</h3>
+    <p data-en="Educate people about rainwater harvesting techniques and their environmental benefits."
+       data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ವಿಧಾನಗಳು ಮತ್ತು ಅವುಗಳ ಪರಿಸರ ಪ್ರಯೋಜನಗಳ ಬಗ್ಗೆ ಜನರಿಗೆ ತಿಳಿಸುವುದು.">
+       Educate people about rainwater harvesting techniques and their environmental benefits.
+    </p>
+</div>
+
+    </div>
+
+</section>
+
+</section>
+<section id="rainfall-info">
+
+    <h2 data-en="Factors Affecting Rainwater Harvesting" data-kn="ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಅಂಶಗಳು">Factors Affecting Rainwater Harvesting</h2>
+
+<p data-en="Several factors determine how effectively rainwater can be collected and stored."
+   data-kn="ಮಳೆನೀರನ್ನು ಎಷ್ಟು ಪರಿಣಾಮಕಾರಿಯಾಗಿ ಸಂಗ್ರಹಿಸಬಹುದು ಎಂಬುದನ್ನು ಹಲವಾರು ಅಂಶಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ.">
+   Several factors determine how effectively rainwater can be collected and stored.
+</p>
+
+    <div class="awareness-container">
+
+        <div class="awareness-card">
+    <h3 data-en="🌧️ Annual Rainfall" data-kn="🌧️ ವಾರ್ಷಿಕ ಮಳೆ">🌧️ Annual Rainfall</h3>
+    <p data-en="Higher rainfall generally increases the amount of rainwater available for collection."
+       data-kn="ಹೆಚ್ಚಿನ ಮಳೆಯು ಸಾಮಾನ್ಯವಾಗಿ ಸಂಗ್ರಹಣೆಗೆ ಲಭ್ಯವಿರುವ ಮಳೆನೀರಿನ ಪ್ರಮಾಣವನ್ನು ಹೆಚ್ಚಿಸುತ್ತದೆ.">
+       Higher rainfall generally increases the amount of rainwater available for collection.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="🏠 Roof Area" data-kn="🏠 ಛಾವಣಿಯ ವಿಸ್ತೀರ್ಣ">🏠 Roof Area</h3>
+    <p data-en="Larger roof areas can collect more rainwater during rainfall."
+       data-kn="ದೊಡ್ಡ ಛಾವಣಿಯ ವಿಸ್ತೀರ್ಣವು ಮಳೆಯ ಸಮಯದಲ್ಲಿ ಹೆಚ್ಚು ನೀರನ್ನು ಸಂಗ್ರಹಿಸಬಹುದು.">
+       Larger roof areas can collect more rainwater during rainfall.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="💧 Roof Material" data-kn="💧 ಛಾವಣಿಯ ವಸ್ತು">💧 Roof Material</h3>
+    <p data-en="Different roofing materials have different runoff characteristics and collection efficiencies."
+       data-kn="ವಿವಿಧ ಛಾವಣಿ ವಸ್ತುಗಳು ನೀರಿನ ಹರಿವು ಮತ್ತು ಸಂಗ್ರಹಣೆಯ ದಕ್ಷತೆಯಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಹೊಂದಿರುತ್ತವೆ.">
+       Different roofing materials have different runoff characteristics and collection efficiencies.
+    </p>
+</div>
+
+<div class="awareness-card">
+    <h3 data-en="🛢️ Storage Capacity" data-kn="🛢️ ಸಂಗ್ರಹಣಾ ಸಾಮರ್ಥ್ಯ">🛢️ Storage Capacity</h3>
+    <p data-en="Available storage capacity determines how much collected rainwater can be stored for later use."
+       data-kn="ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣಾ ಸಾಮರ್ಥ್ಯವು ಸಂಗ್ರಹಿಸಿದ ಮಳೆನೀರಿನಲ್ಲಿ ಎಷ್ಟು ಪ್ರಮಾಣವನ್ನು ಮುಂದಿನ ಬಳಕೆಗಾಗಿ ಇಡಬಹುದು ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ.">
+       Available storage capacity determines how much collected rainwater can be stored for later use.
+    </p>
+</div>
+
+    </div>
+    <div class="rainfall-history">
+    <h3 data-en="10-Year Rainfall History"
+    data-kn="10 ವರ್ಷಗಳ ಮಳೆಯ ಇತಿಹಾಸ">
+    10-Year Rainfall History
+</h3>
+
+    <canvas id="rainfallHistoryChart"></canvas>
+
+    <div id="rainfallStatistics"></div>
+</div>
+
+</section>
+    <footer>
+        <p data-en="RainWise | Rainwater Harvesting Awareness Project" data-kn="RainWise | ಮಳೆನೀರು ಕೊಯ್ಲಿನ ಅರಿವು ಯೋಜನೆ">RainWise | Rainwater Harvesting Awareness Project</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="kannada-font.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

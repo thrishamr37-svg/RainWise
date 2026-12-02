@@ -1,0 +1,569 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f9f8;
+    color: #263b3b;
+}
+
+header {
+    background-color: #075b55;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #a8e6cf;
+}
+
+section {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+#home {
+    background: linear-gradient(135deg, #d8f3ed, #b8e4dc);
+    padding: 120px 10%;
+}
+
+#home h2 {
+    font-size: 42px;
+    color: #075b55;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#home a {
+    display: inline-block;
+    background-color: #087f70;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+#home a:hover {
+    background-color: #055b50;
+}
+
+section h2 {
+    color: #087f70;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+section p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+#about, #awareness {
+    background-color: white;
+}
+
+#calculator {
+    background-color: #e8f5f2;
+}
+
+footer {
+    background-color: #075b55;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    #home h2 {
+        font-size: 30px;
+    }
+}
+.calculator-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 750px;
+    margin: 25px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-box label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.calculator-box input,
+.calculator-box select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.calculator-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #087f70;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.calculator-box button:hover {
+    background-color: #055b50;
+}
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #e0f2ed;
+    border-radius: 8px;
+    line-height: 2;
+}
+
+#result h3 {
+    color: #075b55;
+    margin-bottom: 10px;
+}
+.awareness-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.awareness-card {
+    background-color: white;
+    padding: 30px;
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.awareness-card:hover {
+    transform: translateY(-8px);
+}
+
+.awareness-card h3 {
+    color: #087f70;
+    margin-bottom: 15px;
+}
+
+.awareness-card p {
+    font-size: 15px;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #087f70;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #075b55;
+    transform: translateY(-2px);
+}
+
+h2 {
+    color: #075b55;
+    margin-bottom: 20px;
+}
+
+section {
+    padding: 50px 8%;
+}
+#result {
+    background: #e8f5f1;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    line-height: 1.8;
+    border-left: 5px solid #087f70;
+}
+
+#result h3 {
+    color: #075b55;
+    margin-top: 15px;
+}
+
+#result p {
+    margin: 8px 0;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px 8%;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a8e6cf;
+}
+footer {
+    background-color: #075b55;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    section {
+        padding: 30px 5%;
+    }
+
+    .calculator-box {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+.awareness-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.awareness-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.awareness-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.awareness-card h3 {
+    color: #087f70;
+    margin-bottom: 12px;
+}
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+.language-selector select {
+    width: auto;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+.awareness-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+/* Clickable image popup */
+.popup-image {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.popup-image:hover {
+    transform: scale(1.03);
+}
+
+.image-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.image-popup img {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.close-popup {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+#rainfall + p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+.rainfall-history {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.rainfall-history h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#rainfallHistoryChart {
+    max-height: 350px;
+}
+
+#rainfallStatistics {
+    margin-top: 20px;
+    line-height: 2;
+}
+.guide-container {
+    margin-top: 30px;
+}
+
+.guide-card,
+#guideAssessment,
+#guideResult {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.guide-card h3,
+#guideAssessment h3,
+#guideResult h3 {
+    color: #087f70;
+}
+
+#guideAssessment label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#guideAssessment input,
+#guideAssessment select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.guide-container button {
+    background: #087f70;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+#constructionSteps {
+    margin-top: 30px;
+}
+
+#constructionSteps h3 {
+    text-align: center;
+    color: #087f70;
+    margin-bottom: 20px;
+}
+
+.construction-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border-left: 5px solid #087f70;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.construction-card h4 {
+    color: #087f70;
+    margin-bottom: 10px;
+}
+
+.construction-card p {
+    line-height: 1.7;
+}
+#materialsList {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    line-height: 2;
+}
+
+#materialsList h3 {
+    color: #087f70;
+    margin-bottom: 15px;
+}
+
+#materialsList ul {
+    padding-left: 25px;
+}
+
+#materialsList li {
+    margin-bottom: 8px;
+}
+/* Ask RainWise Chatbot */
+
+.ask-rainwise {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.ask-rainwise h2 {
+    text-align: center;
+}
+
+#chatMessages {
+    height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f1f7f3;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.bot-message,
+.user-message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: #d9f0df;
+    text-align: left;
+}
+
+.user-message {
+    background: #cce5ff;
+    margin-left: auto;
+    text-align: right;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.chat-input-area button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #198754;
+    color: white;
+    cursor: pointer;
+}
