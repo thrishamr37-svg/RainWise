@@ -89,9 +89,9 @@
     <label data-en="Select Village / Town" data-kn="ಗ್ರಾಮ / ಪಟ್ಟಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ">
         Select Village / Town
     </label>
-    <select id="village" onchange="updateLocation()" disabled>
-        <option value="" data-en="Select Village / Town" data-kn="ಗ್ರಾಮ / ಪಟ್ಟಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ">Select Village / Town</option>
-    </select>
+    <input type="text" id="village"
+placeholder="Enter Village / Town"
+onchange="updateLocation()">
 
     <input type="hidden" id="location">
 

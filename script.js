@@ -402,55 +402,10 @@ async function loadTaluks() {
 
 // Load villages
 async function loadVillages() {
-    let talukCode = document.getElementById("taluk").value;
-    let villageDropdown = document.getElementById("village");
-
-    villageDropdown.innerHTML =
-        '<option value="">Loading Villages...</option>';
-    villageDropdown.disabled = true;
-
-    if (!talukCode) return;
-
-    try {
-        let response = await fetch(
-            `https://api.dharun.dev/v1/lgd/villages?subdistrict=${talukCode}`
-        );
-
-        let result = await response.json();
-
-        if (!response.ok) {
-            throw new Error("Village data unavailable");
-        }
-
-        console.log("Village API response:", result);
-
-        let villages = result.data;
-
-        if (!Array.isArray(villages) || villages.length === 0) {
-            throw new Error("No villages found");
-        }
-
-        let options = villages.map(item => ({
-            code: item.lgdCode ?? item.code ?? item.villageCode,
-            name: item.nameEnglish ?? item.name ?? item.villageName
-        }));
-
-        options = options.filter(item => item.code && item.name);
-
-        if (options.length === 0) {
-            throw new Error("Village field names could not be identified");
-        }
-
-        fillDropdown("village", options, "Select Village / Town");
-
-    } catch (error) {
-        console.error(error);
-
-        villageDropdown.innerHTML =
-            '<option value="">Unable to load villages</option>';
-
-        alert("Village data could not be displayed. Please try again.");
-    }
+    const village = document.getElementById("village");
+    village.disabled = false;
+    village.value = "";
+    village.placeholder = "Enter Village / Town";
 }
 
 // Update the hidden location field
@@ -468,7 +423,7 @@ async function updateLocation() {
     let stateName = state.options[state.selectedIndex].text;
     let districtName = district.options[district.selectedIndex].text;
     let talukName = taluk.options[taluk.selectedIndex].text;
-    let villageName = village.options[village.selectedIndex].text;
+    let villageName = village.value.trim();
 
     let location =
         villageName + ", " +
